@@ -3,7 +3,7 @@
 */
 
 document.addEventListener("contextmenu", (event) => {
-  if (event.target.closest("a[href]")) || (event.target.closest("li a[href]")) return;
+  if (event.target.closest("a[href]") || (event.target.closest("li a[href]"))) return;
   event.preventDefault();
 })
 
