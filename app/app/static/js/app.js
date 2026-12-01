@@ -1,7 +1,9 @@
-/* disable right-click, except for links */
+/* disable right-click, except for links.
+   includes links embedded in a list item so that wagtail admin can be accessed from the frontend.
+*/
 
 document.addEventListener("contextmenu", (event) => {
-  if (event.target.closest("a[href]")) return;
+  if (event.target.closest("a[href]")) || (event.target.closest("li a[href]")) return;
   event.preventDefault();
 })
 
