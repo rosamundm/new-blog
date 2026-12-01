@@ -1,8 +1,8 @@
-/* disable right-click */
+/* disable right-click, except for links */
 
-document.addEventListener("contextmenu", function (event) {
-  event.preventDefault()
-  return false
+document.addEventListener("contextmenu", (event) => {
+  if (event.target.closest("a[href]")) return;
+  event.preventDefault();
 })
 
 /* hamburger open/close */
@@ -44,11 +44,11 @@ window.addEventListener("scroll", () => {
 
 /* blog post reading progress bar */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
   const progressBar = document.getElementById("progress-bar");
   if (!progressBar) return;
 
-  function updateProgress() {
+  const updateProgress= () => {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
